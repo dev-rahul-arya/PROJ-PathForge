@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0F0F0F; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb { background: #242424; border-radius: 8px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  textarea::placeholder, input::placeholder { color: #4B5563; }
+  @keyframes pfpulse {
+    0%,100% { box-shadow: 0 0 0 0 rgba(129,140,248,0.0), inset 0 0 0 1px #818CF8; }
+    50% { box-shadow: 0 0 14px 1px rgba(129,140,248,0.35), inset 0 0 0 1px #818CF8; }
+  }
+  @keyframes pfslide { from { transform: translateX(24px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+  @keyframes pffade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes pfpop { from { transform: translateY(8px) scale(.98); opacity: 0; } to { transform: translateY(0) scale(1); opacity: 1; } }
+</style>
+</helmet>
+
+<div style="display:flex; height:100vh; width:100%; overflow:hidden; background:#0F0F0F; color:#E5E7EB; font-family:'Inter',-apple-system,sans-serif; font-size:14px; line-height:1.6;">
+
+  <!-- ICON RAIL -->
+  <nav style="width:64px; flex:0 0 64px; background:#0F0F0F; border-right:1px solid #242424; display:flex; flex-direction:column; align-items:center; padding:18px 0; gap:6px;">
+    <div style="width:32px; height:32px; margin-bottom:22px; display:flex; align-items:center; justify-content:center;" title="PathForge">
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+        <line x1="7" y1="7" x2="19" y2="19" stroke="#6EE7B7" stroke-width="1.6"/>
+        <circle cx="7" cy="7" r="4" fill="#0F0F0F" stroke="#6EE7B7" stroke-width="1.6"/>
+        <circle cx="19" cy="19" r="4" fill="#6EE7B7"/>
+      </svg>
+    </div>
+
+    <sc-for list="{{ navItems }}" as="nav" hint-placeholder-count="4">
+      <button onClick="{{ nav.onClick }}" title="{{ nav.label }}" style="{{ nav.style }}">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="{{ nav.stroke }}" stroke-width="1.5">
+          <sc-if value="{{ nav.isHome }}" hint-placeholder-val="{{ true }}"><rect x="2.5" y="2.5" width="13" height="13" rx="2.5"></rect></sc-if>
+          <sc-if value="{{ nav.isMap }}" hint-placeholder-val="{{ true }}"><line x1="3" y1="5" x2="15" y2="5"></line><line x1="3" y1="9" x2="15" y2="9"></line><line x1="3" y1="13" x2="15" y2="13"></line></sc-if>
+          <sc-if value="{{ nav.isRes }}" hint-placeholder-val="{{ true }}"><rect x="3" y="3" width="12" height="12" rx="2"></rect><line x1="6.5" y1="9" x2="11.5" y2="9"></line></sc-if>
+          <sc-if value="{{ nav.isSet }}" hint-placeholder-val="{{ true }}"><rect x="4" y="4" width="10" height="10" rx="2" transform="rotate(45 9 9)"></rect></sc-if>
+        </svg>
+      </button>
+    </sc-for>
+
+    <div style="margin-top:auto;">
+      <div title="Arjun" style="width:34px; height:34px; border-radius:50%; background:#1E1B4B; border:1px solid #374151; display:flex; align-items:center; justify-content:center; font-family:'JetBrains Mono',monospace; font-size:12px; color:#818CF8; font-weight:500;">AR</div>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <main style="flex:1; min-width:0; position:relative; overflow:auto;">
+
+    <!-- ===================== DASHBOARD ===================== -->
+    <sc-if value="{{ isDash }}" hint-placeholder-val="{{ true }}">
+    <div style="max-width:960px; margin:0 auto; padding:44px 40px 64px;">
+      <div style="font-size:24px; font-weight:500; color:#F9FAFB; letter-spacing:-0.01em;">Good morning, Arjun</div>
+      <div style="font-size:13px; color:#6B7280; margin-top:4px;">Your roadmap. Your pace. Your proof.</div>
+
+      <!-- STAT CARDS -->
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:28px;">
+        <sc-for list="{{ stats }}" as="st" hint-placeholder-count="3">
+          <div style="background:#161616; border:1px solid #242424; border-radius:12px; padding:18px 20px;">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <sc-if value="{{ st.flame }}" hint-placeholder-val="{{ true }}">
+                <svg width="16" height="18" viewBox="0 0 16 18" fill="none"><path d="M8 1 C10 4 12 5 12 9 A4 4 0 0 1 4 9 C4 6 6 6 6 4 C7 5 8 5 8 1 Z" fill="#F87171" opacity="0.9"/></svg>
+              </sc-if>
+              <span style="font-size:30px; font-weight:600; color:#F9FAFB; font-family:'JetBrains Mono',monospace; letter-spacing:-0.02em;">{{ st.num }}</span>
+            </div>
+            <div style="font-size:12.5px; color:#6B7280; margin-top:6px;">{{ st.label }}</div>
+          </div>
+        </sc-for>
+      </div>
+
+      <!-- ACTIVE ROADMAPS -->
+      <div style="margin-top:34px;">
+        <div style="font-size:11px; font-weight:600; letter-spacing:0.14em; color:#6B7280; text-transform:uppercase;">Active Roadmaps</div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px;">
+          <sc-for list="{{ roadmaps }}" as="r" hint-placeholder-count="2">
+            <div onClick="{{ goRoadmap }}" style="background:#161616; border:1px solid #242424; border-radius:12px; padding:20px; cursor:pointer;">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+                <div style="font-size:15px; font-weight:500; color:#F9FAFB;">{{ r.title }}</div>
+                <div style="display:flex; gap:5px;">
+                  <span style="width:8px; height:8px; border-radius:2px; background:#6EE7B7;"></span>
+                  <span style="width:8px; height:8px; border-radius:2px; background:#6EE7B7;"></span>
+                  <span style="width:8px; height:8px; border-radius:2px; background:#242424; border:1px solid #374151;"></span>
+                  <span style="width:8px; height:8px; border-radius:2px; background:#242424; border:1px solid #374151;"></span>
+                </div>
+              </div>
+              <div style="height:4px; background:#242424; border-radius:999px; margin-top:16px; overflow:hidden;">
+                <div style="{{ r.bar }}"></div>
+              </div>
+              <div style="display:flex; justify-content:space-between; margin-top:10px; font-size:12px; color:#6B7280;">
+                <span style="font-family:'JetBrains Mono',monospace;">{{ r.count }}</span>
+                <span>{{ r.last }}</span>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <!-- WEEKLY ACTIVITY -->
+      <div style="margin-top:34px;">
+        <div style="font-size:11px; font-weight:600; letter-spacing:0.14em; color:#6B7280; text-transform:uppercase;">Weekly Activity</div>
+        <div style="background:#161616; border:1px solid #242424; border-radius:12px; padding:20px; margin-top:14px;">
+          <div style="display:grid; grid-template-columns:repeat(12,1fr); gap:5px;">
+            <sc-for list="{{ heat }}" as="col" hint-placeholder-count="12">
+              <div style="display:grid; grid-template-rows:repeat(7,1fr); gap:5px;">
+                <sc-for list="{{ col.cells }}" as="cell" hint-placeholder-count="7">
+                  <div style="{{ cell.style }}"></div>
+                </sc-for>
+              </div>
+            </sc-for>
+          </div>
+          <div style="display:flex; align-items:center; gap:6px; justify-content:flex-end; margin-top:14px; font-size:11px; color:#6B7280;">
+            <span>Less</span>
+            <span style="width:11px; height:11px; border-radius:3px; background:#1A1A1A;"></span>
+            <span style="width:11px; height:11px; border-radius:3px; background:rgba(110,231,183,0.25);"></span>
+            <span style="width:11px; height:11px; border-radius:3px; background:rgba(110,231,183,0.55);"></span>
+            <span style="width:11px; height:11px; border-radius:3px; background:#6EE7B7;"></span>
+            <span>More</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTINUE -->
+      <div style="margin-top:34px;">
+        <div style="font-size:11px; font-weight:600; letter-spacing:0.14em; color:#6B7280; text-transform:uppercase;">Continue Where You Left Off</div>
+        <div style="background:#161616; border:1px solid #242424; border-radius:12px; padding:20px; margin-top:14px; display:flex; align-items:center; justify-content:space-between; gap:20px;">
+          <div style="display:flex; align-items:center; gap:16px; min-width:0;">
+            <div style="width:44px; height:44px; flex:0 0 44px; border-radius:10px; background:#1E1B4B; border:1px solid #818CF8; display:flex; align-items:center; justify-content:center;">
+              <span style="width:8px; height:8px; border-radius:50%; background:#818CF8;"></span>
+            </div>
+            <div style="min-width:0;">
+              <div style="font-size:15px; font-weight:500; color:#F9FAFB; font-family:'JetBrains Mono',monospace;">Flexbox &amp; Grid</div>
+              <div style="font-size:12.5px; color:#6B7280;">Full Stack Development · In progress</div>
+            </div>
+          </div>
+          <div style="display:flex; gap:10px; flex:0 0 auto;">
+            <button onClick="{{ goRoadmap }}" style="background:transparent; border:1px solid #6EE7B7; color:#6EE7B7; border-radius:8px; padding:9px 16px; font-size:13px; font-weight:500; cursor:pointer; font-family:inherit;">View node</button>
+            <button onClick="{{ openModal }}" style="background:#6EE7B7; border:none; color:#0F0F0F; border-radius:8px; padding:9px 16px; font-size:13px; font-weight:500; cursor:pointer; font-family:inherit;">Mark done</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ===================== ROADMAP ===================== -->
+    <sc-if value="{{ isRoad }}" hint-placeholder-val="{{ true }}">
+    <div style="height:100%; display:flex; flex-direction:column;">
+      <!-- top bar -->
+      <div style="flex:0 0 auto; height:58px; border-bottom:1px solid #242424; display:flex; align-items:center; justify-content:space-between; padding:0 24px; background:#0F0F0F;">
+        <div style="display:flex; align-items:center; gap:14px;">
+          <span style="font-size:15px; font-weight:500; color:#F9FAFB;">Full Stack Development</span>
+          <span style="font-size:11px; font-family:'JetBrains Mono',monospace; color:#6EE7B7; background:rgba(110,231,183,0.1); border:1px solid rgba(110,231,183,0.25); border-radius:999px; padding:3px 10px;">34 / 89 nodes</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <button style="background:transparent; border:1px solid #374151; color:#E5E7EB; border-radius:8px; padding:7px 14px; font-size:13px; cursor:pointer; font-family:inherit;">Fork Roadmap</button>
+          <button style="background:transparent; border:1px solid #374151; color:#E5E7EB; border-radius:8px; padding:7px 14px; font-size:13px; cursor:pointer; font-family:inherit;">Share</button>
+          <button title="Settings" style="width:34px; height:34px; background:transparent; border:1px solid #374151; color:#6B7280; border-radius:8px; cursor:pointer; display:flex; align-items:center; justify-content:center;">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#6B7280" stroke-width="1.5"><circle cx="8" cy="8" r="2.4"></circle><rect x="3" y="3" width="10" height="10" rx="2" transform="rotate(45 8 8)"></rect></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- canvas + panel -->
+      <div style="flex:1; min-height:0; position:relative; overflow:auto; background:#0F0F0F;">
+        <div style="position:relative; width:720px; height:820px; margin:0 auto; background-image:radial-gradient(#1A1A1A 1.3px, transparent 1.3px); background-size:22px 22px;">
+
+          <svg style="position:absolute; inset:0; overflow:visible; pointer-events:none;" width="720" height="820">
+            <defs>
+              <filter id="pfglow" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur stdDeviation="3" result="b"/>
+                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <sc-for list="{{ connectors }}" as="c" hint-placeholder-count="13">
+              <path d="{{ c.d }}" fill="none" stroke="{{ c.stroke }}" stroke-width="{{ c.sw }}" filter="{{ c.filter }}"></path>
+            </sc-for>
+          </svg>
+
+          <sc-for list="{{ clusterLabels }}" as="cl" hint-placeholder-count="5">
+            <div style="{{ cl.style }}">{{ cl.text }}</div>
+          </sc-for>
+
+          <sc-for list="{{ nodeVMs }}" as="node" hint-placeholder-count="12">
+            <div onClick="{{ node.onClick }}" style="{{ node.style }}">
+              <sc-if value="{{ node.done }}" hint-placeholder-val="{{ true }}">
+                <span style="color:#6EE7B7; font-size:12px;">✓</span>
+              </sc-if>
+              <span>{{ node.label }}</span>
+            </div>
+          </sc-for>
+        </div>
+
+        <!-- SIDE PANEL -->
+        <sc-if value="{{ panelOpen }}" hint-placeholder-val="{{ true }}">
+        <div style="position:absolute; top:0; right:0; width:340px; height:100%; background:#141414; border-left:1px solid #242424; overflow-y:auto; animation:pfslide 180ms ease;">
+          <div style="padding:22px;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">
+              <div style="font-size:20px; font-weight:500; color:#F9FAFB; font-family:'JetBrains Mono',monospace; letter-spacing:-0.01em;">{{ selNode.title }}</div>
+              <button onClick="{{ closePanel }}" style="background:transparent; border:none; color:#6B7280; font-size:20px; cursor:pointer; line-height:1; padding:0;">×</button>
+            </div>
+            <div style="font-size:13px; color:#9CA3AF; margin-top:10px;">{{ selNode.desc }}</div>
+
+            <div style="display:flex; gap:6px; margin-top:18px;">
+              <sc-for list="{{ statuses }}" as="s" hint-placeholder-count="3">
+                <button onClick="{{ s.onClick }}" style="{{ s.style }}">{{ s.label }}</button>
+              </sc-for>
+            </div>
+
+            <div style="font-size:11px; font-weight:600; letter-spacing:0.12em; color:#6B7280; text-transform:uppercase; margin-top:24px;">Default Resources</div>
+            <div style="display:flex; flex-direction:column; gap:8px; margin-top:12px;">
+              <sc-for list="{{ selNode.resources }}" as="res" hint-placeholder-count="4">
+                <div style="display:flex; align-items:center; gap:11px; background:#0F0F0F; border:1px solid #242424; border-radius:10px; padding:10px 12px;">
+                  <div style="width:22px; height:22px; flex:0 0 22px; border-radius:6px; background:#242424; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:600; color:#E5E7EB; font-family:'JetBrains Mono',monospace;">{{ res.fav }}</div>
+                  <div style="min-width:0; flex:1;">
+                    <div style="font-size:13px; color:#E5E7EB; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ res.title }}</div>
+                    <div style="font-size:11px; color:#6B7280;">{{ res.source }}</div>
+                  </div>
+                  <span style="{{ res.badge }}">{{ res.type }}</span>
+                </div>
+              </sc-for>
+            </div>
+
+            <button onClick="{{ openModal }}" style="width:100%; margin-top:12px; background:transparent; border:1px dashed #374151; color:#6EE7B7; border-radius:10px; padding:11px; font-size:13px; font-weight:500; cursor:pointer; font-family:inherit;">+ Add your resource</button>
+
+            <div style="font-size:11px; font-weight:600; letter-spacing:0.12em; color:#6B7280; text-transform:uppercase; margin-top:24px;">Your Resources</div>
+            <div style="display:flex; flex-direction:column; gap:8px; margin-top:12px;">
+              <sc-for list="{{ selNode.userRes }}" as="ur" hint-placeholder-count="1">
+                <div style="display:flex; align-items:center; gap:11px; background:rgba(110,231,183,0.05); border:1px solid rgba(110,231,183,0.2); border-radius:10px; padding:10px 12px;">
+                  <div style="width:22px; height:22px; flex:0 0 22px; border-radius:6px; background:#F87171; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:600; color:#0F0F0F; font-family:'JetBrains Mono',monospace;">{{ ur.fav }}</div>
+                  <div style="min-width:0; flex:1;">
+                    <div style="font-size:13px; color:#E5E7EB; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ ur.title }}</div>
+                    <div style="font-size:11px; color:#6B7280;">{{ ur.url }}</div>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+
+            <div style="font-size:11px; font-weight:600; letter-spacing:0.12em; color:#6B7280; text-transform:uppercase; margin-top:24px;">Notes</div>
+            <textarea placeholder="What clicked? What confused you?" style="width:100%; margin-top:12px; min-height:80px; resize:vertical; background:#161616; border:1px solid #374151; color:#F9FAFB; border-radius:8px; padding:11px; font-size:13px; font-family:inherit; line-height:1.6; outline:none;"></textarea>
+
+            <div style="font-size:11px; color:#6B7280; margin-top:16px; font-family:'JetBrains Mono',monospace;">{{ selNode.dateLine }}</div>
+          </div>
+        </div>
+        </sc-if>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ===================== MODAL (View 3) ===================== -->
+    <sc-if value="{{ modal }}" hint-placeholder-val="{{ true }}">
+    <div style="position:absolute; inset:0; background:rgba(0,0,0,0.7); display:flex; align-items:center; justify-content:center; z-index:50; animation:pffade 150ms ease;" onClick="{{ closeModal }}">
+      <div onClick="{{ stop }}" style="width:520px; max-width:calc(100% - 40px); background:#161616; border:1px solid #242424; border-radius:16px; padding:28px; animation:pfpop 180ms ease;">
+        <div style="font-size:20px; font-weight:500; color:#F9FAFB; letter-spacing:-0.01em;">How did you learn <span style="font-family:'JetBrains Mono',monospace; color:#6EE7B7;">{{ selNode.title }}</span>?</div>
+
+        <input value="{{ url }}" onInput="{{ onUrl }}" placeholder="Paste a link — YouTube, docs, article, anything" style="width:100%; margin-top:20px; background:#0F0F0F; border:1px solid #374151; color:#F9FAFB; border-radius:8px; padding:13px 14px; font-size:14px; font-family:'JetBrains Mono',monospace; outline:none;" style-focus="border-color:#6EE7B7;" />
+
+        <sc-if value="{{ hasUrl }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex; gap:14px; margin-top:16px; background:#0F0F0F; border:1px solid #242424; border-radius:12px; padding:14px; animation:pfpop 160ms ease;">
+          <div style="width:88px; height:56px; flex:0 0 88px; border-radius:8px; background:#242424; position:relative; display:flex; align-items:center; justify-content:center;">
+            <div style="width:0; height:0; border-left:11px solid #6EE7B7; border-top:7px solid transparent; border-bottom:7px solid transparent; margin-left:3px;"></div>
+          </div>
+          <div style="flex:1; min-width:0;">
+            <div style="display:flex; align-items:center; gap:7px;">
+              <span style="width:16px; height:16px; border-radius:4px; background:#F87171; display:inline-flex; align-items:center; justify-content:center;"><span style="width:0; height:0; border-left:5px solid #fff; border-top:3px solid transparent; border-bottom:3px solid transparent; margin-left:1px;"></span></span>
+              <span style="font-size:12px; color:#9CA3AF;">YouTube</span>
+            </div>
+            <div style="font-size:14px; color:#F9FAFB; margin-top:6px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Flexbox in 15 Minutes — Web Dev Simplified</div>
+            <div style="font-size:11px; color:#6B7280; margin-top:3px; font-family:'JetBrains Mono',monospace;">12:34 · Web Dev Simplified</div>
+          </div>
+          <div style="flex:0 0 auto; align-self:flex-start;">
+            <span style="display:inline-block; font-size:11px; text-transform:uppercase; letter-spacing:0.06em; border-radius:999px; padding:3px 9px; background:rgba(129,140,248,0.15); color:#818CF8;">video</span>
+          </div>
+        </div>
+        </sc-if>
+
+        <textarea placeholder="Any notes for yourself?" style="width:100%; margin-top:16px; min-height:70px; resize:vertical; background:#0F0F0F; border:1px solid #374151; color:#F9FAFB; border-radius:8px; padding:11px 14px; font-size:13px; font-family:inherit; line-height:1.6; outline:none;"></textarea>
+
+        <div style="display:flex; align-items:center; gap:12px; margin-top:20px;">
+          <button onClick="{{ saveModal }}" style="background:#6EE7B7; border:none; color:#0F0F0F; border-radius:8px; padding:11px 20px; font-size:14px; font-weight:600; cursor:pointer; font-family:inherit;">Save &amp; Mark Done</button>
+          <button onClick="{{ closeModal }}" style="background:transparent; border:none; color:#6B7280; font-size:14px; cursor:pointer; font-family:inherit;">Skip for now</button>
+        </div>
+        <div style="font-size:11px; color:#4B5563; margin-top:16px;">This builds your learning record — only visible to you unless you share.</div>
+      </div>
+    </div>
+    </sc-if>
+
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { view: 'dashboard', selected: 'n5', modal: false, url: 'https://youtube.com/watch?v=r1_bLzMBjMA' };
+
+  renderVals() {
+    const S = this.state;
+
+    // ---------- nav rail ----------
+    const navDef = [
+      { key: 'home', label: 'Home', view: 'dashboard', flag: 'isHome' },
+      { key: 'map', label: 'Roadmaps', view: 'roadmap', flag: 'isMap' },
+      { key: 'res', label: 'Resources', view: 'roadmap', flag: 'isRes' },
+      { key: 'set', label: 'Settings', view: 'dashboard', flag: 'isSet' },
+    ];
+    const activeKey = S.view === 'dashboard' ? 'home' : 'map';
+    const navItems = navDef.map(n => {
+      const active = n.key === activeKey;
+      return {
+        label: n.label,
+        stroke: active ? '#6EE7B7' : '#6B7280',
+        isHome: n.flag === 'isHome', isMap: n.flag === 'isMap',
+        isRes: n.flag === 'isRes', isSet: n.flag === 'isSet',
+        style: {
+          width: '40px', height: '40px', borderRadius: '10px', border: 'none',
+          background: active ? 'rgba(110,231,183,0.1)' : 'transparent',
+          display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer',
+          transition: 'background 150ms ease',
+        },
+        onClick: () => this.setState({ view: n.view }),
+      };
+    });
+
+    // ---------- dashboard data ----------
+    const stats = [
+      { num: '7', label: 'Nodes completed this week' },
+      { num: '12', label: 'Day streak', flame: true },
+      { num: '2', label: 'Active roadmaps' },
+    ];
+    const roadmaps = [
+      { title: 'Full Stack Development', pct: 38, count: '34 of 89 nodes done', last: '2 hours ago' },
+      { title: 'Data Structures & Algorithms', pct: 21, count: '12 of 56 nodes done', last: 'Yesterday' },
+    ].map(r => ({ ...r, bar: { width: r.pct + '%', height: '100%', background: '#6EE7B7', borderRadius: '999px' } }));
+
+    // heatmap: 12 cols x 7 rows
+    const shade = (v) => v <= 0 ? '#1A1A1A' : v === 1 ? 'rgba(110,231,183,0.22)' : v === 2 ? 'rgba(110,231,183,0.5)' : v === 3 ? 'rgba(110,231,183,0.75)' : '#6EE7B7';
+    const heat = Array.from({ length: 12 }, (_, c) => ({
+      cells: Array.from({ length: 7 }, (_, r) => {
+        const seed = (c * 7 + r);
+        const v = (c < 2) ? ((seed * 5) % 3 === 0 ? 1 : 0) : [0, 1, 0, 2, 1, 3, 2, 4, 1, 2, 3, 4][(seed * 3) % 12];
+        return { style: { width: '100%', aspectRatio: '1', borderRadius: '3px', background: shade(v) } };
+      }),
+    }));
+
+    // ---------- roadmap graph ----------
+    const NODES = [
+      { id: 'n1', label: 'Internet', x: 285, y: 44, s: 'done' },
+      { id: 'n2', label: 'HTML', x: 140, y: 150, s: 'done' },
+      { id: 'n3', label: 'CSS', x: 430, y: 150, s: 'done' },
+      { id: 'n4', label: 'Semantic HTML', x: 140, y: 224, s: 'done' },
+      { id: 'n5', label: 'Flexbox & Grid', x: 430, y: 224, s: 'inprogress' },
+      { id: 'n6', label: 'JS Basics', x: 285, y: 348, s: 'inprogress' },
+      { id: 'n7', label: 'The DOM', x: 140, y: 422, s: 'notstarted' },
+      { id: 'n8', label: 'ES6+', x: 430, y: 422, s: 'notstarted' },
+      { id: 'n9', label: 'Async / Await', x: 285, y: 496, s: 'notstarted' },
+      { id: 'n10', label: 'Git & GitHub', x: 285, y: 620, s: 'notstarted' },
+      { id: 'n11', label: 'Node.js', x: 140, y: 724, s: 'notstarted' },
+      { id: 'n12', label: 'REST APIs', x: 430, y: 724, s: 'notstarted' },
+    ];
+    const W = 150, H = 44;
+    const byId = {}; NODES.forEach(n => byId[n.id] = n);
+
+    const stateStyle = (s, selected) => {
+      let fill, border, color, extra = {};
+      if (s === 'done') { fill = '#064E3B'; border = '#6EE7B7'; color = '#6EE7B7'; }
+      else if (s === 'inprogress') { fill = '#1E1B4B'; border = '#818CF8'; color = '#C7D2FE'; extra.animation = 'pfpulse 2.6s ease-in-out infinite'; }
+      else { fill = '#242424'; border = '#374151'; color = '#9CA3AF'; }
+      const base = {
+        position: 'absolute', width: W + 'px', height: H + 'px', borderRadius: '8px',
+        background: fill, border: '1px solid ' + border, color,
+        display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px',
+        fontFamily: "'JetBrains Mono',monospace", fontSize: '12.5px', fontWeight: 500,
+        cursor: 'pointer', transition: 'transform 150ms ease, box-shadow 150ms ease', zIndex: 2,
+      };
+      if (selected) { base.boxShadow = '0 0 0 2px #0F0F0F, 0 0 0 4px ' + border; base.transform = 'scale(1.04)'; }
+      return { ...base, ...extra };
+    };
+
+    const nodeVMs = NODES.map(n => ({
+      label: n.label, done: n.s === 'done',
+      style: { ...stateStyle(n.s, n.id === S.selected), left: n.x + 'px', top: n.y + 'px' },
+      onClick: () => this.setState({ selected: n.id }),
+    }));
+
+    const EDGES = [['n1', 'n2'], ['n1', 'n3'], ['n2', 'n4'], ['n3', 'n5'], ['n4', 'n6'], ['n5', 'n6'], ['n6', 'n7'], ['n6', 'n8'], ['n7', 'n9'], ['n8', 'n9'], ['n9', 'n10'], ['n10', 'n11'], ['n10', 'n12']];
+    const connectors = EDGES.map(([a, b]) => {
+      const f = byId[a], t = byId[b];
+      const fx = f.x + W / 2, fy = f.y + H, tx = t.x + W / 2, ty = t.y;
+      const mid = (fy + ty) / 2;
+      const done = f.s === 'done' && t.s === 'done';
+      return {
+        d: `M ${fx} ${fy} C ${fx} ${mid} ${tx} ${mid} ${tx} ${ty}`,
+        stroke: done ? '#6EE7B7' : '#2D2D2D',
+        sw: done ? 2 : 1.5,
+        filter: done ? 'url(#pfglow)' : 'none',
+      };
+    });
+
+    const clusterDefs = [
+      { text: 'Internet Basics', x: 285, y: 22 },
+      { text: 'HTML & CSS', x: 140, y: 128 },
+      { text: 'JavaScript', x: 285, y: 326 },
+      { text: 'Version Control', x: 285, y: 598 },
+      { text: 'Backend', x: 140, y: 702 },
+    ];
+    const clusterLabels = clusterDefs.map(c => ({
+      text: c.text,
+      style: {
+        position: 'absolute', left: c.x + 'px', top: c.y + 'px',
+        fontSize: '10.5px', fontWeight: 600, letterSpacing: '0.14em', textTransform: 'uppercase',
+        color: '#4B5563', fontFamily: "'JetBrains Mono',monospace", zIndex: 1,
+      },
+    }));
+
+    // ---------- side panel selected node ----------
+    const badgeMap = {
+      video: { bg: 'rgba(129,140,248,0.15)', c: '#818CF8' },
+      article: { bg: 'rgba(251,191,36,0.15)', c: '#FBBF24' },
+      project: { bg: 'rgba(110,231,183,0.15)', c: '#6EE7B7' },
+      docs: { bg: 'rgba(96,165,250,0.15)', c: '#60A5FA' },
+      course: { bg: 'rgba(248,113,113,0.15)', c: '#F87171' },
+    };
+    const badgeStyle = (t) => ({
+      display: 'inline-block', fontSize: '10px', textTransform: 'uppercase', letterSpacing: '0.06em',
+      borderRadius: '999px', padding: '3px 8px', flex: '0 0 auto',
+      background: badgeMap[t].bg, color: badgeMap[t].c,
+    });
+
+    const cur = byId[S.selected] || byId.n5;
+    const descMap = {
+      n5: 'Master the two modern CSS layout systems. Flexbox for one-dimensional layouts, Grid for two-dimensional.',
+    };
+    const statusLabel = cur.s === 'done' ? 'Done' : cur.s === 'inprogress' ? 'In Progress' : 'Not Started';
+    const selNode = {
+      title: cur.label,
+      desc: descMap[cur.id] || 'A key milestone on your Full Stack Development path. Work through it at your own pace.',
+      resources: [
+        { fav: 'M', source: 'MDN Web Docs', title: 'CSS Flexbox Layout Guide', type: 'docs', badge: badgeStyle('docs') },
+        { fav: 'Y', source: 'YouTube · Web Dev Simplified', title: 'Learn Flexbox in 15 Minutes', type: 'video', badge: badgeStyle('video') },
+        { fav: 'C', source: 'CSS-Tricks', title: 'A Complete Guide to Flexbox', type: 'article', badge: badgeStyle('article') },
+        { fav: 'F', source: 'Frontend Masters', title: 'CSS Grid & Flexbox for Layout', type: 'course', badge: badgeStyle('course') },
+      ],
+      userRes: [
+        { fav: 'Y', source: 'YouTube', title: 'Kevin Powell — Flexbox Deep Dive', url: 'youtube.com/watch?v=u044iM9xsWU' },
+      ],
+      dateLine: cur.s === 'done' ? 'Completed · Jun 28, 2026' : 'Not completed yet',
+    };
+
+    const statuses = [
+      { k: 'notstarted', label: 'Not Started' },
+      { k: 'inprogress', label: 'In Progress' },
+      { k: 'done', label: 'Done' },
+    ].map(st => {
+      const active = st.k === cur.s;
+      const activeColor = st.k === 'done' ? '#6EE7B7' : st.k === 'inprogress' ? '#818CF8' : '#9CA3AF';
+      return {
+        label: st.label,
+        style: {
+          flex: 1, padding: '8px 4px', borderRadius: '8px', fontSize: '12px', fontWeight: 500,
+          cursor: 'pointer', fontFamily: 'inherit', transition: 'all 150ms ease',
+          background: active ? (st.k === 'done' ? 'rgba(110,231,183,0.12)' : st.k === 'inprogress' ? 'rgba(129,140,248,0.12)' : '#242424') : 'transparent',
+          border: '1px solid ' + (active ? activeColor : '#242424'),
+          color: active ? activeColor : '#6B7280',
+        },
+        onClick: () => { cur.s = st.k; this.forceUpdate(); },
+      };
+    });
+
+    return {
+      // views
+      isDash: S.view === 'dashboard', isRoad: S.view === 'roadmap',
+      navItems, goRoadmap: () => this.setState({ view: 'roadmap' }),
+      // dashboard
+      stats, roadmaps, heat,
+      // roadmap
+      nodeVMs, connectors, clusterLabels,
+      panelOpen: !!S.selected, selNode, statuses,
+      closePanel: () => this.setState({ selected: null }),
+      // modal
+      modal: S.modal, url: S.url, hasUrl: (S.url || '').trim().length > 0,
+      openModal: () => this.setState({ modal: true }),
+      closeModal: () => this.setState({ modal: false }),
+      saveModal: () => { cur.s = 'done'; this.setState({ modal: false }); },
+      onUrl: (e) => this.setState({ url: e.target.value }),
+      stop: (e) => e.stopPropagation(),
+    };
+  }
+}
+</script>
+</body>
+</html>

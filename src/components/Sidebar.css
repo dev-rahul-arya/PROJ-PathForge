@@ -1,0 +1,66 @@
+.sidebar {
+  width: 64px;
+  flex: 0 0 64px;
+  background: var(--bg);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 18px 0;
+  gap: 6px;
+}
+
+.sidebar-logo {
+  width: 32px;
+  height: 32px;
+  margin-bottom: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sidebar-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 150ms ease;
+}
+
+.sidebar-btn:hover {
+  background: #1a1a1a;
+}
+
+.sidebar-btn svg {
+  stroke: var(--muted);
+}
+
+/* NavLink adds the "active" class on the current route */
+.sidebar-btn.active {
+  background: rgba(110, 231, 183, 0.1);
+}
+
+.sidebar-btn.active svg {
+  stroke: var(--mint);
+}
+
+.sidebar-avatar {
+  margin-top: auto;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #1e1b4b;
+  border: 1px solid var(--border-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--indigo);
+  font-weight: 500;
+}
