@@ -1,8 +1,13 @@
+import { useNavigate } from 'react-router-dom'
 import { User, GitFork, BarChart3, Settings, Sparkles, LogOut } from 'lucide-react'
+import { useAuth } from '../context/AuthContext'
 
 // The little popup that shows when you click your avatar.
-// For now the actions just close the menu (TODO: hook these up to real pages).
+// Most actions are still placeholders (TODO), but Logout actually works.
 function ProfileMenu({ onClose }) {
+  const { signOut } = useAuth()
+  const navigate = useNavigate()
+
   const items = [
     { key: 'profile', label: 'Profile', icon: User },
     { key: 'forks', label: 'My Forks', icon: GitFork },
@@ -11,8 +16,14 @@ function ProfileMenu({ onClose }) {
   ]
 
   function handleClick(key) {
-    console.log('profile menu clicked:', key) // TODO: navigate somewhere
+    console.log('profile menu clicked:', key) // TODO: navigate to real pages
     onClose()
+  }
+
+  async function handleLogout() {
+    await signOut()
+    onClose()
+    navigate('/')
   }
 
   return (
@@ -40,10 +51,7 @@ function ProfileMenu({ onClose }) {
 
       <div className="profile-menu-sep" />
 
-      <button
-        className="profile-menu-item logout"
-        onClick={() => handleClick('logout')}
-      >
+      <button className="profile-menu-item logout" onClick={handleLogout}>
         <LogOut size={16} />
         <span>Logout</span>
       </button>

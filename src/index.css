@@ -68,3 +68,13 @@ a {
   overflow: auto;
   position: relative;
 }
+
+/* shown while we check if the user is logged in */
+.app-loading {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 14px;
+}

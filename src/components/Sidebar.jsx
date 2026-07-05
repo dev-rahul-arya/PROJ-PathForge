@@ -45,7 +45,7 @@ function Sidebar() {
 
       {/* nav links */}
       <div className="sidebar-nav">
-        <NavLink to="/" className="nav-item" title="Home" end>
+        <NavLink to="/dashboard" className="nav-item" title="Home">
           <LayoutDashboard size={18} />
           {expanded && <span className="nav-label">Home</span>}
         </NavLink>
