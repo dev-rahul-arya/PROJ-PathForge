@@ -58,3 +58,62 @@ export const lastNode = {
   roadmapId: 'fullstack',
   status: 'In progress',
 }
+
+// full catalog for the Roadmaps page.
+// category is 'enrolled' (ones you've started) or 'community' (made by others).
+export const allRoadmaps = [
+  {
+    id: 'fullstack',
+    title: 'Full Stack Development',
+    description: 'Frontend to backend — HTML, CSS, JS, React, Node and databases.',
+    category: 'enrolled',
+    nodeCount: 89,
+    author: 'PathForge',
+    starred: false,
+  },
+  {
+    id: 'dsa',
+    title: 'Data Structures & Algorithms',
+    description: 'Arrays, trees, graphs and the patterns behind coding interviews.',
+    category: 'enrolled',
+    nodeCount: 56,
+    author: 'PathForge',
+    starred: false,
+  },
+  {
+    id: 'backend-go',
+    title: 'Backend with Go',
+    description: 'Build fast APIs and services with Go and PostgreSQL.',
+    category: 'community',
+    nodeCount: 42,
+    author: '@kirandev',
+    starred: true,
+  },
+  {
+    id: 'devops',
+    title: 'DevOps Fundamentals',
+    description: 'Docker, CI/CD and deploying apps to the cloud.',
+    category: 'community',
+    nodeCount: 38,
+    author: '@sre_meena',
+    starred: true,
+  },
+  {
+    id: 'uiux',
+    title: 'UI/UX Design',
+    description: 'Design thinking, Figma and building real design systems.',
+    category: 'community',
+    nodeCount: 31,
+    author: '@designwithsam',
+    starred: false,
+  },
+  {
+    id: 'ml',
+    title: 'Machine Learning',
+    description: 'Python, math foundations and your first models.',
+    category: 'community',
+    nodeCount: 64,
+    author: '@ml_ravi',
+    starred: false,
+  },
+]

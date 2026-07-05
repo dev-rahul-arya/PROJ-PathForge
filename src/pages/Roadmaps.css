@@ -1,0 +1,122 @@
+/* Shared styles for the Roadmaps list + Starred pages. */
+
+.catalog-page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 44px 40px 64px;
+}
+
+.catalog-heading {
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--text-strong);
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+.catalog-sub {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 4px 0 0;
+}
+
+/* filter tabs */
+.filter-tabs {
+  display: flex;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.filter-tab {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 7px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 150ms ease;
+}
+
+.filter-tab:hover {
+  color: var(--text);
+}
+
+.filter-tab.active {
+  background: rgba(110, 231, 183, 0.1);
+  border-color: var(--mint);
+  color: var(--mint);
+}
+
+/* card grid */
+.catalog-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.catalog-empty {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.catalog-card {
+  display: block;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  cursor: pointer;
+  transition: border-color 150ms ease;
+}
+
+.catalog-card:hover {
+  border-color: var(--border-2);
+}
+
+.catalog-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.cat-badge {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-weight: 600;
+}
+
+.cat-badge.enrolled {
+  background: rgba(110, 231, 183, 0.12);
+  color: var(--mint);
+}
+
+.cat-badge.community {
+  background: rgba(129, 140, 248, 0.12);
+  color: var(--indigo);
+}
+
+.catalog-card-title {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-strong);
+}
+
+.catalog-card-desc {
+  font-size: 13px;
+  color: var(--muted-2);
+  line-height: 1.5;
+  margin: 8px 0 14px;
+}
+
+.catalog-card-meta {
+  font-size: 12px;
+  color: var(--muted);
+}
